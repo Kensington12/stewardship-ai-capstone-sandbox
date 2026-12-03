@@ -11,7 +11,7 @@ const STYLES: Record<SyncStatus, { label: string; className: string; Icon: typeo
   },
   synced: {
     label: "Synced",
-    className: "border-teal-200 bg-accent-soft text-teal-800",
+    className: "border-accent-line bg-accent-soft text-accent",
     Icon: CheckCircle2,
   },
   error: {

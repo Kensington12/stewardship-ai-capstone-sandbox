@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { api, type SavedReport } from "../api";
-import { card } from "../components/ui";
+import { card, eyebrow } from "../components/ui";
 import type { Severity } from "../contract";
 import { formatDateTime } from "../format";
 
@@ -34,19 +34,20 @@ export function ReportDetailPage() {
   const { report } = saved;
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-sm text-slate-600">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link to="/reports">Reports</Link> / {report.dataset_filename}
       </nav>
       <div className="flex flex-col gap-1.5">
-        <h1 className="text-[24px] font-bold tracking-tight break-all md:text-[28px]">{report.dataset_filename}</h1>
-        <p className="text-sm text-slate-600">
+        <span className={eyebrow}>Report</span>
+        <h1 className="text-[28px] leading-tight font-extrabold tracking-tight break-all md:text-[40px]">{report.dataset_filename}</h1>
+        <p className="text-sm text-muted">
           {formatDateTime(saved.created_at)} · Engine: {report.source}
         </p>
       </div>
 
       <section
         aria-labelledby="integrity-heading"
-        className="flex gap-4 rounded-2xl border border-integrity-line bg-integrity-soft p-5"
+        className="flex gap-4 rounded-xl border border-integrity-line bg-integrity-soft p-5"
       >
         <ShieldAlert className="mt-0.5 size-6 shrink-0 text-integrity" aria-hidden="true" />
         <div className="flex flex-col gap-2">
@@ -66,7 +67,7 @@ export function ReportDetailPage() {
       </section>
 
       <section aria-labelledby="summary-heading" className={`${card} flex flex-col gap-2 p-5`}>
-        <h2 id="summary-heading" className="text-xs font-semibold tracking-wider text-slate-600 uppercase">
+        <h2 id="summary-heading" className="text-xs font-semibold tracking-wider text-muted uppercase">
           Summary
         </h2>
         <p className="text-[15px] leading-relaxed">{report.summary_text}</p>
@@ -88,8 +89,8 @@ export function ReportDetailPage() {
               </span>
               <div className="flex flex-col gap-1">
                 <p className="font-semibold">{o.statement}</p>
-                <p className="text-sm text-slate-600">
-                  <span className="font-semibold text-slate-700">Evidence:</span> {o.evidence}
+                <p className="text-sm text-muted">
+                  <span className="font-semibold text-ink-2">Evidence:</span> {o.evidence}
                 </p>
               </div>
             </article>
@@ -98,7 +99,7 @@ export function ReportDetailPage() {
       </section>
 
       <section aria-labelledby="sources-heading" className={`${card} flex flex-col gap-2 p-5`}>
-        <h2 id="sources-heading" className="text-xs font-semibold tracking-wider text-slate-600 uppercase">
+        <h2 id="sources-heading" className="text-xs font-semibold tracking-wider text-muted uppercase">
           Sources consulted
         </h2>
         {report.sources_consulted.length ? (
@@ -108,7 +109,7 @@ export function ReportDetailPage() {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-600">None cited.</p>
+          <p className="text-sm text-muted">None cited.</p>
         )}
       </section>
     </>

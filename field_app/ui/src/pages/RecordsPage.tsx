@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { StatusBadge } from "../components/StatusBadge";
-import { btnDanger, btnPrimary, btnSecondary, card, input } from "../components/ui";
+import { btnDanger, btnPrimary, btnSecondary, card, input, eyebrow } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { db, deleteRecord } from "../db";
 import { formatDateTime, plural } from "../format";
@@ -66,8 +66,9 @@ export function RecordsPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[26px] font-bold tracking-tight md:text-[28px]">Records</h1>
-          <p className="text-[15px] text-slate-600">
+          <span className={eyebrow}>Records</span>
+          <h1 className="text-[32px] leading-tight font-extrabold tracking-tight md:text-[44px]">Records</h1>
+          <p className="text-[15px] text-muted">
             {plural(total, "record")} on this device. Review them here before they sync.
           </p>
         </div>
@@ -82,7 +83,7 @@ export function RecordsPage() {
           <label htmlFor="search" className="sr-only">
             Search records
           </label>
-          <Search className="absolute top-3.5 left-3 size-4 text-slate-500" aria-hidden="true" />
+          <Search className="absolute top-3.5 left-3 size-4 text-subtle" aria-hidden="true" />
           <input
             id="search"
             type="search"
@@ -99,10 +100,10 @@ export function RecordsPage() {
               type="button"
               aria-pressed={filter === f.key}
               onClick={() => setFilter(f.key)}
-              className={`min-h-10 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors ${
+              className={`min-h-11 cursor-pointer rounded-lg border px-4 text-sm font-semibold transition-colors ${
                 filter === f.key
-                  ? "border-accent bg-accent text-white"
-                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "border-accent-line bg-accent-soft text-ink"
+                  : "border-line-strong bg-transparent text-ink-2 hover:bg-surface-2"
               }`}
             >
               {f.label}
@@ -116,7 +117,7 @@ export function RecordsPage() {
       {records && total === 0 && (
         <div className={`${card} flex flex-col items-start gap-3 p-6`}>
           <h2 className="text-lg font-bold">No records yet</h2>
-          <p className="text-[15px] text-slate-600">Your first field record will show up here as soon as you save it.</p>
+          <p className="text-[15px] text-muted">Your first field record will show up here as soon as you save it.</p>
           <Link to="/capture" className={btnPrimary}>
             Capture a record
           </Link>
@@ -124,7 +125,7 @@ export function RecordsPage() {
       )}
 
       {records && total > 0 && visible.length === 0 && (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white px-5 py-6 text-sm text-slate-600">
+        <p className="rounded-xl border border-dashed border-line-strong bg-surface px-5 py-6 text-sm text-muted">
           No records match that search or filter.
         </p>
       )}
@@ -135,7 +136,7 @@ export function RecordsPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
                 <h2 className="text-[17px] font-semibold break-words">{r.site.name}</h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-muted">
                   {formatDateTime(r.capturedAt)}
                   {r.conditions.weather && ` · ${r.conditions.weather}`}
                   {r.conditions.airTempC !== null && ` · ${r.conditions.airTempC} °C air`}
@@ -148,9 +149,9 @@ export function RecordsPage() {
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
                 {r.readings.map((x) => (
                   <div key={x.id} className="flex flex-col">
-                    <dt className="text-xs text-slate-600">{sensorLabel(x.sensor)}</dt>
+                    <dt className="text-xs text-muted">{sensorLabel(x.sensor)}</dt>
                     <dd className="text-[15px] font-semibold">
-                      {x.value} <span className="font-normal text-slate-600">{x.unit}</span>
+                      {x.value} <span className="font-normal text-muted">{x.unit}</span>
                     </dd>
                   </div>
                 ))}
@@ -158,7 +159,7 @@ export function RecordsPage() {
             )}
 
             {r.notes.length > 0 && (
-              <p className="line-clamp-2 text-sm leading-relaxed text-slate-700">“{r.notes[0].text}”</p>
+              <p className="line-clamp-2 text-sm leading-relaxed text-ink-2">“{r.notes[0].text}”</p>
             )}
 
             {r.syncStatus === "error" && r.lastError && (
@@ -172,13 +173,13 @@ export function RecordsPage() {
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-              <span className="mr-auto text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-2 border-t border-line-soft pt-4">
+              <span className="mr-auto text-xs text-muted">
                 {plural(r.readings.length, "reading")} · {plural(r.notes.length, "note")}
               </span>
               {confirming === r.id ? (
                 <>
-                  <span className="text-sm font-semibold text-slate-800">Delete this record?</span>
+                  <span className="text-sm font-semibold text-ink">Delete this record?</span>
                   <button type="button" onClick={() => remove(r)} className={btnDanger}>
                     Delete
                   </button>

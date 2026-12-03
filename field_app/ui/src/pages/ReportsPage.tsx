@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api, NetworkError, SyncKeyError, type CentralRecord, type ReportListItem } from "../api";
-import { btnPrimary, btnSecondary, card, input, label } from "../components/ui";
+import { btnPrimary, btnSecondary, card, input, label, eyebrow } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { db } from "../db";
 import { formatDateTime } from "../format";
@@ -73,8 +73,9 @@ export function ReportsPage() {
   return (
     <>
       <div className="flex flex-col gap-1.5">
-        <h1 className="text-[26px] font-bold tracking-tight md:text-[28px]">Reports</h1>
-        <p className="text-[15px] text-slate-600">
+        <span className={eyebrow}>Reports</span>
+        <h1 className="text-[32px] leading-tight font-extrabold tracking-tight md:text-[44px]">Reports</h1>
+        <p className="text-[15px] text-muted">
           Synced records feed the interpretation pipeline on the central system. This page needs a connection.
         </p>
       </div>
@@ -119,7 +120,7 @@ export function ReportsPage() {
               <h2 id="central-heading" className="text-lg font-bold">
                 On the central system
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted">
                 {liveCentral.length === 1 ? "1 synced record" : `${liveCentral.length} synced records`}. Each record
                 appears once, however many times it was sent.
               </p>
@@ -133,7 +134,7 @@ export function ReportsPage() {
             <div className={`${card} overflow-x-auto`}>
               <table className="w-full min-w-[560px] border-collapse text-sm">
                 <thead>
-                  <tr className="bg-slate-50 text-left text-xs tracking-wide text-slate-600 uppercase">
+                  <tr className="bg-surface-2 text-left text-xs tracking-wide text-muted uppercase">
                     <th scope="col" className="px-4 py-2 font-semibold">
                       Site
                     </th>
@@ -153,7 +154,7 @@ export function ReportsPage() {
                 </thead>
                 <tbody>
                   {liveCentral.map((r) => (
-                    <tr key={r.id} className="border-t border-slate-100">
+                    <tr key={r.id} className="border-t border-line-soft">
                       <th scope="row" className="px-4 py-2 text-left font-semibold">
                         {r.site_name}
                       </th>
@@ -175,22 +176,22 @@ export function ReportsPage() {
           Saved reports
         </h2>
         {reports === null && !unreachable && <div className={`${card} h-20 animate-pulse`} />}
-        {reports?.length === 0 && <p className="text-sm text-slate-600">No reports yet.</p>}
+        {reports?.length === 0 && <p className="text-sm text-muted">No reports yet.</p>}
         {reports && reports.length > 0 && (
-          <ul className={`${card} divide-y divide-slate-100`}>
+          <ul className={`${card} divide-y divide-line-soft`}>
             {reports.map((r) => (
               <li key={r.id}>
                 <Link
                   to={`/reports/${r.id}`}
-                  className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 text-slate-900 no-underline hover:bg-slate-50"
+                  className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 text-ink no-underline hover:bg-surface-2"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <FileText className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
+                    <FileText className="size-4 shrink-0 text-subtle" aria-hidden="true" />
                     <span className="truncate font-semibold">
                       {r.source_kind === "field_records" ? "Field records" : r.dataset_filename}
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm text-slate-600">{formatDateTime(r.created_at)}</span>
+                  <span className="shrink-0 text-sm text-muted">{formatDateTime(r.created_at)}</span>
                 </Link>
               </li>
             ))}
@@ -203,7 +204,7 @@ export function ReportsPage() {
           <h2 id="samples-heading" className="text-lg font-bold">
             Sample datasets
           </h2>
-          <p className="text-sm text-slate-600">For testing the pipeline with the sandbox's sample data.</p>
+          <p className="text-sm text-muted">For testing the pipeline with the sandbox's sample data.</p>
           <div className="flex flex-wrap gap-2">
             {datasets.map((d) => (
               <button

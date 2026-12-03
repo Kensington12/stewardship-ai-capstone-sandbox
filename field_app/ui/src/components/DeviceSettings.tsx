@@ -55,7 +55,7 @@ export function SyncKeyCard() {
             <h2 id="key-heading" className="text-sm font-semibold">
               Connected to the central system
             </h2>
-            <span className="text-sm text-slate-600">Sync key ending in {savedKey.slice(-4)}</span>
+            <span className="text-sm text-muted">Sync key ending in {savedKey.slice(-4)}</span>
           </div>
         </div>
         <button type="button" onClick={() => setEditing(true)} className={btnSecondary}>
@@ -68,14 +68,14 @@ export function SyncKeyCard() {
   return (
     <section
       aria-labelledby="key-heading"
-      className="flex flex-col gap-4 rounded-2xl border border-watch-line bg-watch-soft p-5"
+      className="flex flex-col gap-4 rounded-xl border border-watch-line bg-watch-soft p-5"
     >
       <div className="flex flex-col gap-1">
         <h2 id="key-heading" className="flex items-center gap-2 text-lg font-bold text-watch">
           <KeyRound className="size-5" aria-hidden="true" />
           {savedKey ? "Change the sync key" : "Connect this device"}
         </h2>
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-ink-2">
           Records are saved on this device either way. To send them to the central system, enter the team's sync key.
           It's printed in the terminal when the central system starts.
         </p>
@@ -110,7 +110,7 @@ export function SyncKeyCard() {
         </div>
       </form>
       {error && (
-        <p id="sync-key-error" role="alert" className="text-sm font-medium text-red-700">
+        <p id="sync-key-error" role="alert" className="text-sm font-medium text-concern">
           {error}
         </p>
       )}
@@ -135,7 +135,7 @@ export function ClearDeviceCard() {
       <h2 id="clear-heading" className="text-lg font-bold">
         Clear data on this device
       </h2>
-      <p className="text-sm text-slate-700">
+      <p className="text-sm text-ink-2">
         Removes every record, site and the sync key from this device, for example before handing it to someone else.
         Records already on the central system stay there.
       </p>
