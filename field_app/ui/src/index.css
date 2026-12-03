@@ -1,30 +1,55 @@
 @import "tailwindcss";
 
+/* Dark theme, matched to the Stewardship AI beta. */
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
 
-  --color-accent: #0f766e;
-  --color-accent-hover: #115e59;
-  --color-accent-soft: #f0fdfa;
+  --color-canvas: #050706;
+  --color-surface: #070b09;
+  --color-surface-2: #0a100d;
+  --color-line: #1b3a2c;
+  --color-line-soft: #15291f;
+  --color-line-strong: #2a3b33;
 
-  --color-info: #1e40af;
-  --color-info-soft: #eff6ff;
-  --color-info-line: #bfdbfe;
+  --color-ink: #f2f5f3;
+  --color-ink-2: #d7ddda;
+  --color-muted: #a3ada8;
+  --color-subtle: #8e9993;
 
-  --color-watch: #92400e;
-  --color-watch-soft: #fffbeb;
-  --color-watch-line: #fde68a;
+  --color-accent: #4ade95;
+  --color-accent-hover: #86efba;
+  --color-accent-soft: #0f2a1f;
+  --color-accent-line: #2e8a5e;
+  --color-on-accent: #04140c;
 
-  --color-concern: #991b1b;
-  --color-concern-soft: #fef2f2;
-  --color-concern-line: #fecaca;
+  --color-info: #93c5fd;
+  --color-info-soft: #0b1a2e;
+  --color-info-line: #1e3a5f;
 
-  --color-integrity: #312e81;
-  --color-integrity-soft: #eef2ff;
-  --color-integrity-line: #c7d2fe;
+  --color-watch: #fbbf24;
+  --color-watch-soft: #1f1705;
+  --color-watch-line: #5a4310;
+
+  --color-concern: #f87171;
+  --color-concern-soft: #240c0c;
+  --color-concern-line: #5c1d1d;
+
+  --color-integrity: #a5b4fc;
+  --color-integrity-soft: #14142b;
+  --color-integrity-line: #37346e;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+  @apply bg-canvas font-sans text-ink antialiased;
   font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  a {
+    @apply text-accent hover:text-accent-hover;
+  }
 }

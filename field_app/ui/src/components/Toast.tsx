@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             role="status"
             className={`pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
               t.tone === "success"
-                ? "border-teal-200 bg-white text-slate-900"
+                ? "border-accent-line bg-surface text-ink"
                 : "border-concern-line bg-concern-soft text-concern"
             }`}
           >
@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(t.id)}
               aria-label="Dismiss"
-              className="flex size-8 cursor-pointer items-center justify-center rounded-md text-slate-500 hover:bg-slate-100"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-md text-subtle hover:bg-surface-2"
             >
               <X className="size-4" aria-hidden="true" />
             </button>

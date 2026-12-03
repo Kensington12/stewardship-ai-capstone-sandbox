@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { ClearDeviceCard, SyncKeyCard } from "../components/DeviceSettings";
-import { btnPrimary, btnSecondary, card } from "../components/ui";
+import { btnPrimary, btnSecondary, card, eyebrow } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { db } from "../db";
 import { formatDateTime, formatTime, plural } from "../format";
@@ -54,14 +54,14 @@ function ConflictCard({ record }: { record: FieldRecord }) {
     <li className={`${card} flex flex-col gap-4 p-5`}>
       <div className="flex flex-col gap-1">
         <h3 className="text-[17px] font-semibold">{record.site.name}</h3>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-muted">
           Changed on this device and on the central system. Nothing has been overwritten. Choose which version to keep.
         </p>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
+      <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[480px] border-collapse text-sm">
           <thead>
-            <tr className="bg-slate-50 text-left text-xs tracking-wide text-slate-600 uppercase">
+            <tr className="bg-surface-2 text-left text-xs tracking-wide text-muted uppercase">
               <th scope="col" className="px-3 py-2 font-semibold">
                 Field
               </th>
@@ -79,8 +79,8 @@ function ConflictCard({ record }: { record: FieldRecord }) {
               const b = theirsMap.get(k) ?? "—";
               const differs = a !== b;
               return (
-                <tr key={k} className={`border-t border-slate-100 ${differs ? "bg-integrity-soft" : ""}`}>
-                  <th scope="row" className="px-3 py-2 text-left font-medium text-slate-700">
+                <tr key={k} className={`border-t border-line-soft ${differs ? "bg-integrity-soft" : ""}`}>
+                  <th scope="row" className="px-3 py-2 text-left font-medium text-ink-2">
                     {k}
                     {differs && <span className="ml-1 text-xs font-semibold text-integrity">(differs)</span>}
                   </th>
@@ -134,7 +134,7 @@ export function SyncPage() {
 
   const tiles = [
     { label: "Waiting to sync", count: pending.length, Icon: Clock, tone: "text-watch" },
-    { label: "Synced", count: synced.length, Icon: CheckCircle2, tone: "text-teal-800" },
+    { label: "Synced", count: synced.length, Icon: CheckCircle2, tone: "text-accent" },
     { label: "Sync failed", count: failed.length, Icon: CircleAlert, tone: "text-concern" },
     { label: "Needs review", count: conflicts.length, Icon: GitCompare, tone: "text-integrity" },
   ];
@@ -143,8 +143,9 @@ export function SyncPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[26px] font-bold tracking-tight md:text-[28px]">Sync</h1>
-          <p className="text-[15px] text-slate-600">
+          <span className={eyebrow}>Sync</span>
+          <h1 className="text-[32px] leading-tight font-extrabold tracking-tight md:text-[44px]">Sync</h1>
+          <p className="text-[15px] text-muted">
             Records sync on their own when you're online. You can also sync right now.
           </p>
         </div>
@@ -168,7 +169,7 @@ export function SyncPage() {
         ))}
       </div>
 
-      <p aria-live="polite" className="text-sm text-slate-600">
+      <p aria-live="polite" className="text-sm text-muted">
         {lastSync === null
           ? "No sync attempted yet on this device."
           : lastSync.ok
@@ -200,7 +201,7 @@ export function SyncPage() {
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="font-semibold">{r.site.name}</span>
                   <span className="text-sm text-concern">{r.lastError}</span>
-                  <span className="text-xs text-slate-600">Still saved on this device. Fix it and it will sync.</span>
+                  <span className="text-xs text-muted">Still saved on this device. Fix it and it will sync.</span>
                 </div>
                 <Link to={`/records/${r.id}/edit`} className={btnSecondary}>
                   Fix record
@@ -216,11 +217,11 @@ export function SyncPage() {
           <h2 id="pending-heading" className="text-lg font-bold">
             Waiting to sync
           </h2>
-          <ul className={`${card} divide-y divide-slate-100`}>
+          <ul className={`${card} divide-y divide-line-soft`}>
             {pending.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                 <span className="font-semibold">{r.deleted ? `${r.site.name} (delete)` : r.site.name}</span>
-                <span className="text-slate-600">{formatDateTime(r.capturedAt)}</span>
+                <span className="text-muted">{formatDateTime(r.capturedAt)}</span>
               </li>
             ))}
           </ul>

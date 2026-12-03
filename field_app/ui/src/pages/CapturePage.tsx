@@ -3,7 +3,7 @@ import { CircleAlert, LocateFixed, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { btnPrimary, btnSecondary, card, input, label } from "../components/ui";
+import { btnPrimary, btnSecondary, card, input, label, eyebrow } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { db, getDeviceId, newId, saveRecord } from "../db";
 import { fromLocalInput, toLocalInput } from "../format";
@@ -270,7 +270,7 @@ export function CapturePage() {
 
   const fieldError = (key: string) =>
     errors[key] ? (
-      <p id={`${key}-error`} className="text-sm font-medium text-red-700">
+      <p id={`${key}-error`} className="text-sm font-medium text-concern">
         {errors[key]}
       </p>
     ) : null;
@@ -282,10 +282,11 @@ export function CapturePage() {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5">
-        <h1 className="text-[26px] font-bold tracking-tight md:text-[28px]">
+        <span className={eyebrow}>Capture</span>
+        <h1 className="text-[32px] leading-tight font-extrabold tracking-tight md:text-[44px]">
           {existing ? "Edit field record" : "New field record"}
         </h1>
-        <p className="text-[15px] leading-relaxed text-slate-600">
+        <p className="text-[15px] leading-relaxed text-muted">
           Choose the site, check the time, note the conditions, then add your readings and notes. Records save to this
           device first and sync when you're back online.
         </p>
@@ -361,7 +362,7 @@ export function CapturePage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="latitude" className={label}>
-              Latitude <span className="font-normal text-slate-600">(optional)</span>
+              Latitude <span className="font-normal text-muted">(optional)</span>
             </label>
             <input
               id="latitude"
@@ -376,7 +377,7 @@ export function CapturePage() {
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="longitude" className={label}>
-              Longitude <span className="font-normal text-slate-600">(optional)</span>
+              Longitude <span className="font-normal text-muted">(optional)</span>
             </label>
             <input
               id="longitude"
@@ -407,7 +408,7 @@ export function CapturePage() {
             aria-invalid={!!errors.capturedAt}
             aria-describedby={describedBy("capturedAt", "capturedAt-hint")}
           />
-          <p id="capturedAt-hint" className="text-sm text-slate-600">
+          <p id="capturedAt-hint" className="text-sm text-muted">
             Filled in with the current time. Change it if you're entering an earlier reading.
           </p>
           {fieldError("capturedAt")}
@@ -456,7 +457,7 @@ export function CapturePage() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="conditionsNotes" className={label}>
-            Other conditions <span className="font-normal text-slate-600">(optional)</span>
+            Other conditions <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="conditionsNotes"
@@ -473,11 +474,11 @@ export function CapturePage() {
           <h2 id="readings-heading" className="text-lg font-bold">
             Sensor readings
           </h2>
-          <p className="text-sm text-slate-600">Pick a sensor and enter its value. Use "Other" for anything not listed.</p>
+          <p className="text-sm text-muted">Pick a sensor and enter its value. Use "Other" for anything not listed.</p>
         </div>
         {form.readings.map((r, i) => (
-          <fieldset key={r.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 p-4">
-            <legend className="px-1 text-sm font-semibold text-slate-700">Reading {i + 1}</legend>
+          <fieldset key={r.id} className="flex flex-col gap-3 rounded-xl border border-line p-4">
+            <legend className="px-1 text-sm font-semibold text-ink-2">Reading {i + 1}</legend>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1.4fr_1fr_0.7fr_auto] sm:items-start">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={`sensor-${i}`} className={label}>
@@ -579,7 +580,7 @@ export function CapturePage() {
                 <button
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, notes: f.notes.filter((_, j) => j !== i) }))}
-                  className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-slate-600 hover:text-slate-900"
+                  className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-muted hover:text-ink"
                 >
                   Remove
                 </button>
